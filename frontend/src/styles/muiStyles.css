@@ -1,0 +1,333 @@
+/* ================================================================
+   FULL PRODUCTION-SAFE CSS – ALL HASH CLASSES REMOVED
+   ================================================================ */
+
+/* --------------------- 1. Calendar & Paper --------------------- */
+.css-169iwlq-MuiCalendarPicker-root {
+    z-index: 3;
+}
+
+.css-9z7u3l-MuiPaper-root {
+    padding-top: 1px !important;
+    padding-bottom: 1px !important;
+}
+
+/* --------------------- 2. Filters & Inputs --------------------- */
+.filters_row input[type="text"] {
+    height: unset !important;
+    background: none !important;
+    font-size: 13px !important;
+}
+
+.css-ncoufy-MuiButtonBase-root-MuiCheckbox-root {
+    padding: 0 10px 0 0 !important;
+}
+
+.css-1d3z3hw-MuiOutlinedInput-notchedOutline,
+.css-1ll44ll-MuiOutlinedInput-notchedOutline {
+    width: 100% !important;
+}
+
+.Mui-error .MuiOutlinedInput-notchedOutline {
+    border-color: #d32f2f !important;
+}
+
+.date_selected .css-1d3z3hw-MuiOutlinedInput-notchedOutline,
+.date_selected .css-1ll44ll-MuiOutlinedInput-notchedOutline {
+    z-index: -10;
+    color: #ffffff !important;
+    border: 2px solid var(--darkGrey);
+    background-color: var(--darkGrey);
+}
+
+/* InputAdornment — remove extra space */
+[class*="MuiInputAdornment-root"] {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Autocomplete root input container */
+[class*="MuiAutocomplete-root"] .MuiOutlinedInput-root {
+    padding: 0 !important;
+}
+
+/* Menu list layout fix */
+[class*="MuiList-root"][class*="MuiMenu-list"] {
+    display: flex;
+    flex-direction: column;
+}
+
+.MuiCheckbox-colorSecondary.Mui-checked {
+    color: var(--customPrimaryDark) !important;
+}
+
+[class*="MuiInputBase-root-MuiOutlinedInput-root"] {
+    width: 100% !important;
+}
+
+/* --------------------- 3. Form Labels (DYNAMIC) --------------------- */
+/* Replaced: .css-14s5rfu-MuiFormLabel-root-MuiInputLabel-root, .css-19qnlrw-..., .css-160rfsr */
+[class*="MuiInputLabel-formControl"]:not(.MuiInputLabel-shrink) {
+    transform: translate(14px, 8px) scale(1) !important;
+}
+
+[class*="PrivateSwitchBase-root"].MuiCheckbox-root{
+    height: 20px !important;
+}
+
+/* --------------------- 4. Input & Picker Padding --------------------- */
+[class*="MuiOutlinedInput-input"],
+[class*="MuiPickersSectionList-root"],
+[class*="MuiPickersOutlinedInput-sectionsContainer"],
+[class*="MuiInputBase-inputMultiline"],
+[class*="MuiPickersInputBase-sectionsContainer"] .doc_fields [class*="MuiButtonBase-root-MuiButton-root"] {
+    padding: 7px 14px 7px 14px !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+[class*="MuiPickersInputBase-sectionsContainer"] {
+    padding: 7px 30px 7px 14px !important;
+}
+
+.doc_fields [class*="MuiButtonBase-root-MuiButton-root"] {
+    height: 2.4375em !important;
+    color: var(--darkGrey) !important;
+    border-color: #C8C9C9 !important;
+    display: flex !important;
+    justify-content: start !important;
+}
+
+.doc_fields [class*="MuiButtonBase-root-MuiButton-root"] [class*="MuiSvgIcon-root"] {
+    font-size: 15px !important;
+}
+
+/* --------------------- 5. Font Sizes (DYNAMIC) --------------------- */
+[class*="MuiOutlinedInput-input"],
+[class*="MuiPickersSectionList-root"],
+[class*="MuiPickersInputBase-sectionsContainer"],
+[class*="MuiPickersOutlinedInput-sectionsContainer"],
+[class*="MuiInputBase-inputMultiline"],
+[class*="MuiInputLabel-formControl"],
+[class*="MuiInputBase-input"]::placeholder,
+[class*="MuiFormControlLabel"] {
+    font-size: 12px !important;
+}
+
+/* --------------------- 6. Picker Toolbar Buttons --------------------- */
+[class*="MuiButtonBase-root-MuiButton-root-MuiPickersToolbarButton-root"],
+[class*="MuiTypography-root-MuiPickersToolbarText-root-MuiDateTimePickerToolbar-separator"] {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: end !important;
+}
+
+/* Fixed typo: calss → class */
+[class*="MuiDateTimePickerToolbar-amPmSelection"] {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: end !important;
+}
+
+[class*="MuiPickersToolbar-content"] {
+    align-items: end !important;
+}
+
+/* --------------------- 7. Selected States (DYNAMIC) --------------------- */
+[class*="MuiButtonBase-root-MuiPickersDay-root"].Mui-selected,
+[class*="MuiButtonBase-root-MuiMenuItem-root-MuiMultiSectionDigitalClockSection-item"].Mui-selected,
+[class*="MuiTabs-indicator"] {
+    background-color: var(--customPrimary) !important;
+}
+
+[class*="MuiButtonBase-root-MuiMenuItem-root"] {
+    height: 35px;
+}
+
+/* --------------------- 8. Toolbar Text (DYNAMIC) --------------------- */
+/* Replaced: .css-1vx8ao-..., .css-f9hx5u-..., .css-thpu5-... */
+.MuiPickersToolbarText-root,
+.MuiDateTimePickerToolbar-separator {
+    font-size: 30px !important;
+}
+
+/* --------------------- 9. Multiline Input --------------------- */
+[class*="MuiInputBase-inputMultiline"] {
+    height: auto !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    white-space: pre-wrap !important;
+    word-wrap: break-word !important;
+    padding: 5px 10px !important;
+}
+
+/* --------------------- 11. Native Form Controls --------------------- */
+.form-control[type="file"],
+.form-select {
+    height: 33px !important;
+    border-width: 1px !important;
+    border-color: var(--darkGrey) !important;
+    font-size: 13px !important;
+    color: #000000de !important;
+}
+
+[class*="MuiFormControl-root"] {
+    margin: 0 !important;
+    width: 100% !important;
+}
+
+[class*="MuiOutlinedInput-input"] {
+    font-size: 12px !important;
+}
+
+/* --------------------- 12. Datagrid & Accordion --------------------- */
+.datagrid .odd {
+    background-color: #ececec !important;
+}
+
+[class*="MuiAccordion-root"] {
+    background-color: var(--customPrimaryLight) !important;
+}
+
+/* --------------------- 13. Autocomplete Overrides --------------------- */
+.add-user-form .autocomplete .MuiAutocomplete-root {
+    margin-right: 0;
+}
+
+.autocomplete [class*="MuiAutocomplete-root"] {
+    display: inline-flex;
+}
+
+.autocomplete [class*="MuiFormControl-root"][class*="MuiTextField-root"] {
+    margin-bottom: 0 !important;
+    margin-top: 0 !important;
+}
+
+.autocomplete [class*="MuiAutocomplete-root"] .MuiOutlinedInput-root.MuiInputBase-sizeSmall {
+    padding-bottom: 0 !important;
+    padding-top: 1px !important;
+    border-radius: 3px;
+    padding-bottom: 6px;
+}
+
+[class*="MuiButtonBase-root-MuiCheckbox-root"] {
+    padding-top: 0 4px 0 0 !important;
+    height: 20px;
+}
+
+[class*="MuiPickersOutlinedInput-root"] {
+    padding: 0 6px 0 0 !important;
+}
+
+.autocomplete [class*="MuiAutocomplete-inputRoot"] .MuiAutocomplete-input {
+    min-width: 0 !important;
+}
+
+[class*="MuiAutocomplete-tag"] {
+    max-width: calc(100% - 70px) !important;
+}
+
+.MuiOutlinedInput-root .MuiAutocomplete-endAdornment>.MuiAutocomplete-popupIndicator {
+    margin-top: 0 !important;
+}
+
+.add-user-form .autocomplete fieldset {
+    border: 1px solid #dee2e6;
+    border-radius: .375rem;
+}
+
+fieldset.MuiOutlinedInput-notchedOutline>legend {
+    font-size: .65em !important;
+}
+
+.MuiAutocomplete-noOptions,
+.MuiAutocomplete-loading {
+    font-size: 14px !important;
+}
+
+/* --------------------- 14. Tabs & Buttons --------------------- */
+button.MuiButtonBase-root.MuiTab-root.MuiTab-textColorPrimary {
+    font-size: 12px !important;
+    text-transform: capitalize;
+    min-height: 35px;
+}
+
+.global-search .MuiOutlinedInput-input {
+    padding-bottom: 2.3% !important;
+    padding-top: 2.3% !important;
+}
+
+.css-14m8o6v-MuiButton-loadingIndicator {
+    color: var(--customPrimaryGrey) !important;
+}
+
+input[type="email"],
+input[type="password"],
+input[type="search"],
+input[type="text"] {
+    -webkit-appearance: none;
+    appearance: none;
+    -moz-appearance: none;
+}
+
+/* TABS */
+[class*="MuiTabs-root"] {
+    min-height: unset !important;
+}
+
+/* BUTTONS */
+[class*="MuiButton-root"] {
+    font-size: 12px !important;
+}
+
+[class*="MuiButton-root"].btn_primary {
+    background-color: var(--customPrimary) !important;
+    color: #ffffff !important;
+    border: none !important
+}
+
+[class*="MuiButton-root"].btn_outlined {
+    border-color: var(--customPrimary);
+    color: var(--customPrimary);
+    padding: 1px !important;
+}
+
+[class*="MuiButton-root"].btn_primary.Mui-disabled {
+    color: rgba(0, 0, 0, 0.26) !important;
+    box-shadow: none !important;
+    background-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+/* --------------------- 15. Calendar Overrides --------------------- */
+[class*="MuiDateCalendar-root"] {
+    max-height: 280px !important;
+}
+
+[class*="MuiPickersLayout-actionBar"] {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+[class*="MuiDateTimePickerToolbar-root"] {
+    padding-top: 5px !important;
+    padding-bottom: 0 !important;
+}
+
+[class*="MuiDateTimePickerToolbar-timeContainer"] {
+    align-items: end !important;
+}
+
+[class*="MuiPickersToolbarText-root"] {
+    font-size: 15px !important;
+}
+
+[class*="MuiDateTimePickerToolbar-amPmSelection"] {
+    flex-direction: row !important;
+    align-items: end !important;
+    gap: 5px;
+}
+
+[class*="MuiDateTimePickerToolbar-amPmSelection"] [class*="MuiTypography-root-MuiPickersToolbarText-root"] {
+    font-size: 10px !important;
+}

@@ -1,0 +1,46 @@
+/* Mobile navigation bar */
+.mobile-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #e6f0fa;
+  padding: 10px;
+  z-index: 1000;
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* Mobile menu list (side drawer) */
+.mobile-menu-list {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 270px;
+  height: 100vh;
+  background-color: white;
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.2);
+  padding: 10px;
+  z-index: 1002;
+  transform: translateX(-100%); /* Start off-screen */
+  transition: transform 0.3s ease-in-out; /* Smooth slide transition */
+}
+
+/* When menu is open */
+.mobile-menu-list.open {
+  transform: translateX(0); /* Slide in */
+}
+
+/* Blur effect for content when menu is open */
+.content_section.blurred .content_inner {
+  filter: blur(5px);
+  transition: filter 0.3s ease-in-out;
+}
+
+/* Media query for mobile screens */
+@media (max-width: 768px) {
+  .mobile-menu-list {
+    width: 270px;
+    height: calc(100vh - 35px);
+  }
+}

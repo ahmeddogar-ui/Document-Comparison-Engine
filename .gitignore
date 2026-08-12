@@ -1,0 +1,79 @@
+# ── Secrets ───────────────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Confidential source documents, and everything derived from them ───────
+# Customer purchase orders, sales contracts, dealer annexes, price lists and
+# the product master are commercial-in-confidence. Neither the documents nor
+# the cached OCR of them, nor the reports built from them, are published.
+*.pdf
+*.xls
+*.xlsx
+*.xlsm
+*.csv
+*.docx
+*.pptx
+*.zip
+TESTING_DOCS/
+azure_cache/
+uploads/
+reports/
+reportsnew/
+tests/
+pipeline/examples/
+
+# Client brand marks, and the frontend mock-ups — which are screenshots of a
+# real purchase order, prices and signature included. Kept out of the published
+# tree; a clone will need its own artwork at these paths to build the frontend.
+frontend/src/assets/logo.png
+frontend/src/assets/logo-small.png
+frontend/src/assets/logo.svg
+frontend/src/assets/image1.jpeg
+frontend/src/assets/image2.jpeg
+frontend/src/assets/image3.jpeg
+frontend/public/logo.png
+frontend/.logo-backup/
+
+# ── Generated pipeline output ─────────────────────────────────────────────
+*_envelope.json
+*_reconcile.json
+
+# ── Working notes and scratch (the README is the one document published) ──
+*.md
+!/README.md
+*.backup.*
+*.bak
+demo_ui/
+stable_algorithms/
+
+# ── Python ────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# ── Node ──────────────────────────────────────────────────────────────────
+node_modules/
+dist/
+dist-ssr/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+frontend/.json
+
+# ── Editors and OS ────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.suo
+*.sw?
+.DS_Store
+Thumbs.db

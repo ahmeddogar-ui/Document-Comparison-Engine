@@ -1,0 +1,24 @@
+.custom-tabs .MuiTabs-indicator {
+    display: none !important;
+}
+
+.custom-tab{
+    background-color: rgb(241, 240, 239) !important;
+    border-radius: 40px !important;
+}
+.custom-tabs .custom-tab:hover {
+    background-color: rgb(187, 143, 245) !important;
+    color: white !important;
+    border-radius: 14px;
+    font-weight: 600;
+}
+
+.sections-headings {
+    color: #313131;
+    text-align: left;
+    width: 100%;
+    font-weight: 900;
+    font-size: 18px;
+    line-height: 26px;
+    margin-top: 60px;
+}
