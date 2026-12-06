@@ -25,14 +25,13 @@ pipeline/examples/
 
 # Client brand marks, and the frontend mock-ups — which are screenshots of a
 # real purchase order, prices and signature included. Kept out of the published
-# tree; a clone will need its own artwork at these paths to build the frontend.
-frontend/src/assets/logo.png
+# tree. frontend/src/assets/logo.png and frontend/public/logo.png are tracked
+# as neutral placeholders so a clone builds; never commit the real ones over them.
 frontend/src/assets/logo-small.png
 frontend/src/assets/logo.svg
 frontend/src/assets/image1.jpeg
 frontend/src/assets/image2.jpeg
 frontend/src/assets/image3.jpeg
-frontend/public/logo.png
 frontend/.logo-backup/
 
 # ── Generated pipeline output ─────────────────────────────────────────────
@@ -77,3 +76,14 @@ frontend/.json
 *.sw?
 .DS_Store
 Thumbs.db
+
+# ── Build, coverage and logs ──────────────────────────────────────────────
+build/
+coverage/
+htmlcov/
+.coverage
+*.log
+
+# ── Agent and assistant files ─────────────────────────────────────────────
+.claude/
+CLAUDE.md
