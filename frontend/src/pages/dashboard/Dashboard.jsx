@@ -1383,11 +1383,6 @@ const Dashboard = ({ logOut = () => { } }) => {
                     border: `1px solid ${HAIRLINE}`,
                     borderLeft: `3px solid ${BUCKET_COLORS[bucket]?.fg || "#cbd5e0"}`,
                     borderRadius: "14px !important",
-                    // muiStyles.css paints EVERY accordion --customPrimaryLight
-                    // (#EBF8F7, a mint green) with !important, which turned the
-                    // mismatched section green on any screen. Only !important
-                    // beats !important.
-                    background: `${SURFACE} !important`,
                     "&:before": { display: "none" },
                     boxShadow: "0 1px 2px rgba(18,20,28,0.03)",
                     overflow: "hidden",
