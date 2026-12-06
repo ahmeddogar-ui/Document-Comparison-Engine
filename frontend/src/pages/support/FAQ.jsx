@@ -6,7 +6,7 @@ import BackPress from '../../components/BackPress';
 
 const FAQ = () => {
 
-    const [matches, setMatches] = useState(window.matchMedia("(max-width: 768px)").matches);
+    const [, setMatches] = useState(window.matchMedia("(max-width: 768px)").matches);
 
     useEffect(() => {
         window

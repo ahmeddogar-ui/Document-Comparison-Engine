@@ -101,7 +101,7 @@ _COMMON_MODALITIES = {
     "cardiovascular ultrasound": "Cardiovascular", "cvus": "Cardiovascular",
     "cardio vascular ultrasound": "Cardiovascular",
     "vascular cardiology": "Cardiovascular", "cardiology ultrasound": "Cardiovascular",
-    "women healthcare": "Womens Health", "rf": "Xray", "r f": "Xray",
+    "women healthcare": "Womens Health", "rf": "Xray",
     "point of care": "Point of Care", "poc": "Point of Care",
     "primary care": "Primary Care",
     "invenia abus": "Automated Breast U/S", "automated breast uls": "Automated Breast U/S",

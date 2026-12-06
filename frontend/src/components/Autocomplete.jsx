@@ -12,8 +12,6 @@ import Popper from '@mui/material/Popper';
 import Typography from '@mui/material/Typography';
 import CircularProgress from '@mui/material/CircularProgress';
 
-const icon = <CheckBoxOutlineBlankIcon fontSize="small" />;
-const checkedIcon = <CheckBoxIcon fontSize="small" />;
 
 /* --------------------------------------------------------------- */
 /*  Special entry for “Select All” – kept outside normal options   */
@@ -208,7 +206,7 @@ export default function VirtualizedAutocomplete({
     );
 
     /* ---- build virtual option list with Select-All when needed ---- */
-    const { virtualOptions, selectAllSelected, allEnabledCount } = useMemo(() => {
+    const { virtualOptions, selectAllSelected } = useMemo(() => {
         if (!isMultiple) {
             return { virtualOptions: options, selectAllSelected: false, allEnabledCount: 0 };
         }
@@ -404,12 +402,6 @@ export default function VirtualizedAutocomplete({
                 );
             }}
             renderInput={(params) => {
-                const counterPartyStatusColors = {
-                    'Proceed with Caution': '#B8860B',
-                    'Future Transaction Blocked': 'red',
-                    'On-Boarded and Available to Use': 'green',
-                };
-
                 return (
                     <TextField
                         {...params}

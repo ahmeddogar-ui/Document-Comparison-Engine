@@ -310,7 +310,7 @@ const AddUserDialog = ({
     else if (name === 'password') {
       if (!value) {
         input.setCustomValidity('Password is required.');
-      } else if (!/(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[!\"#$%&'()*+,-./:;<=>?@[\\\]^_`{|}~]).{8,}/.test(value)) {
+      } else if (!/(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[!"#$%&'()*+,-./:;<=>?@[\\\]^_`{|}~]).{8,}/.test(value)) {
         input.setCustomValidity(
           'Password must be at least 8 characters and include:\n• One uppercase letter (A–Z)\n• One lowercase letter (a–z)\n• One number (0–9)\n• One special character (!@#$%^&* etc.)'
         );
@@ -370,7 +370,7 @@ const AddUserDialog = ({
     const passwordFilled = !!formData?.password && !!formData?.confirmPassword;
     const passwordsMatch = formData?.password === formData?.confirmPassword;
 
-    const passwordValid = /(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]).{8,}/.test(
+    const passwordValid = /(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]).{8,}/.test(
       formData?.password || ''
     );
 

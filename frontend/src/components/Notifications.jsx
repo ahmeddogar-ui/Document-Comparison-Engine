@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect } from 'react';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import { io } from 'socket.io-client';
 import {
@@ -20,7 +20,6 @@ import {
 } from '@mui/material';
 import '../styles/sidebar.css';
 import axios from 'axios';
-import { allowedRoutesByRole } from '../constants/routes.constant';
 
 const Notification = ({ currentUser, collapsed }) => {
     const [notifications, setNotifications] = useState([]);
@@ -32,34 +31,6 @@ const Notification = ({ currentUser, collapsed }) => {
 
     const unviewedCount = notifications.filter(n => !n.seen).length;
 
-    /* ROUTE VARIABLES */
-    const getAllowedRoutes = (role) => allowedRoutesByRole[role] || [];
-    const allowedRoutes = useMemo(() => getAllowedRoutes(currentUser?.role) || [], [currentUser?.role]);
-
-    // Helper function to check if a URL path is allowed
-    const isUrlAllowed = (url) => {
-        if (!url) return false;
-
-        try {
-            // Extract the pathname from the URL (handles both full URLs and paths)
-            const urlObj = new URL(url, window.location.origin);
-            const path = urlObj.pathname;
-
-            // Check if the path exists in allowedRoutes
-            return allowedRoutes.some(route => {
-                // Handle routes with parameters (e.g., "/reports/report-documents/:trancheId/:fileType")
-                const routeRegex = new RegExp('^' + route.replace(/:[^/]+/g, '([^/]+)') + '$');
-                return routeRegex.test(path);
-            });
-        } catch (error) {
-            // If URL parsing fails, treat it as a path
-            const path = url.startsWith('/') ? url : `/${url}`;
-            return allowedRoutes.some(route => {
-                const routeRegex = new RegExp('^' + route.replace(/:[^/]+/g, '([^/]+)') + '$');
-                return routeRegex.test(path);
-            });
-        }
-    };
 
     /* SOCKET.IO SETUP */
     useEffect(() => {

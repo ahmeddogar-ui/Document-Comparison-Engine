@@ -73,7 +73,6 @@ const MaterialReactDataTable = forwardRef(({
   setTriggerDataRefresh = () => { },
   setIsDataChanged = () => { },
   handleGlobalFilter = () => { },
-  handleResetPassword = () => { },
   handleRecordStatusChange = () => { },
   setDocTitles = () => { },
   setDocTypes = () => { },
@@ -813,9 +812,9 @@ console.log('rowData for actions:', isDeleted, rowData);
     const trimmed = value.trim();
     // Detect date-like strings
     const looksLikeDate =
-      /^\d{1,4}[\/\-\.]\d{1,2}[\/\-\.]\d{1,4}$/.test(trimmed) ||
+      /^\d{1,4}[/\-.]\d{1,2}[/\-.]\d{1,4}$/.test(trimmed) ||
       /^[A-Za-z]{3,9}\s+\d{1,2},?\s+\d{4}$/.test(trimmed) ||
-      /^[A-Za-z]{3}\s[A-Za-z]{3}\s\d{1,2}\s\d{4}\s\d{2}:\d{2}:\d{2}\sGMT[+\-]\d{4}.*$/.test(trimmed);
+      /^[A-Za-z]{3}\s[A-Za-z]{3}\s\d{1,2}\s\d{4}\s\d{2}:\d{2}:\d{2}\sGMT[+-]\d{4}.*$/.test(trimmed);
 
     if (looksLikeDate && title !== "Requests") {
       const parsed = dayjs.utc(trimmed);

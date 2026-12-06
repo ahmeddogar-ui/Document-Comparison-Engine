@@ -70,7 +70,6 @@ def _parse_number(s):
     # digits at the very end of the string.
     dec_match = re.search(r"[.,](\d{1,2})$", cleaned)
     if dec_match:
-        dec_sep = cleaned[dec_match.start()]
         int_part = cleaned[: dec_match.start()]
         frac_part = dec_match.group(1)
         # Everything except the decimal separator is a thousands grouping.
