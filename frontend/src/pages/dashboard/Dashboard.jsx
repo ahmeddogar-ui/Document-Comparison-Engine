@@ -1079,7 +1079,7 @@ const Dashboard = ({ logOut = () => { } }) => {
           {/* <BackPress /> */}
           <Box>
             <h2 className="page-heading m-0" style={{ letterSpacing: "-0.01em" }}>
-              Project Keystone
+              Document Reconciliation Engine
             </h2>
           </Box>
         </Box>
