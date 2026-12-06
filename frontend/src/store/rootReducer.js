@@ -1,5 +1,5 @@
 import { combineReducers } from '@reduxjs/toolkit';
-import userReducer from '../store/slices/user';
+import userReducer from './slices/user';
 
 const rootReducer = combineReducers({
   user: userReducer

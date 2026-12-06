@@ -2,7 +2,7 @@ import { configureStore } from '@reduxjs/toolkit';
 import { createTransform, persistStore, persistReducer } from 'redux-persist';
 import storage from 'redux-persist/lib/storage';
 import CryptoJS from 'crypto-js';
-import rootReducer from '../reducers';
+import rootReducer from './rootReducer';
 
 // Ensure you have the secret key defined in your environment variables
 const secretKey = import.meta.env.VITE_REDUX_SECRET_KEY;

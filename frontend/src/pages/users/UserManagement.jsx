@@ -22,7 +22,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import Loader from '../../components/Loader';
 import { Grid, IconButton } from '@mui/material';
 import AddUser from './AddUser';
-import handleGlobalFilter from '../../components/handleGlobalFilter';
+import handleGlobalFilter from '../../utils/handleGlobalFilter';
 
 const UserManagement = ({ logOut = () => { } }) => {
     /* API VARIABLES */

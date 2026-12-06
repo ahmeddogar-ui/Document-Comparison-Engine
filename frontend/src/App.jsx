@@ -9,7 +9,7 @@ import { SessionProvider } from "./contexts/SessionContext";
 import LogoutModal from "./components/LogoutModal";
 import RouterLinks from "./routes/RouterLinks";
 import ErrorBoundary from "./components/ErrorBoundary";
-import useInternetStatus from "./components/useInternetStatus";
+import useInternetStatus from "./hooks/useInternetStatus";
 
 import "./styles/general.css";
 import "./styles/login.css";
