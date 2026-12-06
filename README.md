@@ -1,131 +1,123 @@
 # Document Reconciliation Engine
 
-A production pipeline that reads scanned commercial documents — purchase orders,
-sales contracts and dealer annexes — and checks every line against the quotation
-that was issued and the seller's product master, then writes an Excel report
-flagging each discrepancy for a human to sign off.
+Reads scanned purchase orders, sales contracts and dealer annexes, checks every
+line against the quotation and the product master, and writes an Excel report of
+what matched and what needs a human to look at.
 
-The problem it solves is mundane and expensive: a distributor sends back a PO as
-a scan, and somebody has to confirm, line by line, that the part numbers exist,
-the quantities match the quote, the discounts are within the agreed band and the
-totals add up. Across several countries, each with its own document layout,
-language and currency. This does that pass automatically and reports what it
-could not reconcile, rather than guessing.
+![Reconciliation results in the web app, using the built-in demo data](docs/screenshot.png)
 
-## How it works
+*The web app in demo mode. Every name, number and product shown is invented.*
 
-```
-PDF ──► Azure Document Intelligence (prebuilt-layout)
-          │
-          ▼
-      extraction ──► envelope  { metadata, line items, attachments, diagnostics }
-          │
-          ▼
-       matching  ──► report    { per-line verdict, discount checks, exceptions }
-          │
-          ▼
-      reporting  ──► .xlsx     one sheet per document, every column of the original
-```
+## Highlights
 
-Each stage is independent and has a single entry function, all collected in
-[pipeline/stages.py](pipeline/stages.py):
+- **7 document templates.** One purchase order (Indonesia), one sales contract
+  (Russia) and five dealer annexes (France, Ireland, Laos, Romania, Turkey),
+  including French- and Turkish-language layouts. See
+  [pipeline/documents/templates.py](pipeline/documents/templates.py).
+- **Tables rebuilt from OCR geometry.** Azure Document Intelligence returns
+  cells and coordinates. The extraction stage rebuilds the columns, joins rows
+  split across page breaks, and records what it could not place. See
+  [pipeline/extraction/](pipeline/extraction/).
+- **No language model.** Matching is rule-based with fuzzy string matching
+  (`rapidfuzz`), so the same input always gives the same report.
+- **Runs without Azure or real documents.** `python run.py --demo` serves
+  invented sample documents through the same six-step job the real pipeline uses.
 
-```python
-from pipeline import stages
+## Features
 
-envelope = stages.run_extraction(pdf, country)
-master   = stages.run_master_data_load(master_file)
-report   = stages.run_matching(envelope, quotation, master)
-path     = stages.run_report_generation(envelope, report, out, master)
-```
+**Reviewers (web app)**
+- Pick the country, then upload the document, the quotation and, optionally, the product master.
+- Watch each processing step as it runs.
+- See every line sorted into matched, uncertain and mismatched, with the document's metadata.
+- Download the Excel report.
 
-**The country is an input, not an inference.** The user picks it; that choice
-selects the template, which fixes the document type, the column map and every
-rule applied downstream. Nothing inspects a document to decide what it is — that
-is deliberate. A wrong guess on a contract is worse than a question.
+**Developers (command line)**
+- `extract`: PDF to a structured JSON "envelope" (metadata, line items, diagnostics).
+- `reconcile`: compare an envelope with a quotation and the product master.
+- `discounts`: check dealer-annex discounts against a quotation.
+- `reports`: build Excel reports from any mix of PDFs, envelopes, quotations and master data.
 
-### Design notes worth calling out
+**Integrators (HTTP API)**
+- Submit a job, poll its progress, and fetch the results as JSON or `.xlsx`.
 
-- **Table reconstruction, not naive OCR.** Azure returns cells with geometry, not
-  a table. [pipeline/extraction/](pipeline/extraction/) rebuilds column bands
-  from x-positions, stitches rows that continue across a page break, groups
-  bundle parents with their child components, and reports what it could not
-  place instead of dropping it.
-- **Fuzzy matching with a hard grain rule.** Part numbers and descriptions are
-  matched with `rapidfuzz`, but the product master is indexed by product
-  *family*, so a lookup can answer "which family" and never "is this exact part
-  real". That distinction is enforced in the code rather than left to a comment.
-- **Deterministic and offline.** No model in the loop at match time. The same
-  document produces the same report, which is the only way a finance team will
-  accept it.
-- **Every verdict is traceable.** A flagged line carries the raw text it came
-  from, the page it was on, and the rule that fired.
+## Tech stack
 
-## Layout
+- **OCR:** Azure Document Intelligence (`prebuilt-layout`), PyMuPDF
+- **Pipeline:** Python 3.13, pandas, rapidfuzz, pycountry
+- **Reports:** openpyxl
+- **API:** Flask
+- **Frontend:** React 19, Vite, MUI, Redux Toolkit
 
-| Path | What lives there |
-| --- | --- |
-| [pipeline/ingestion/](pipeline/ingestion/) | Azure Document Intelligence calls and the on-disk OCR cache |
-| [pipeline/extraction/](pipeline/extraction/) | Layout, table, column, continuation and metadata reconstruction |
-| [pipeline/documents/](pipeline/documents/) | Per-country templates, field specs, column maps |
-| [pipeline/matching/](pipeline/matching/) | Line matching, product master lookup, modality rules, verdicts |
-| [pipeline/analysis/](pipeline/analysis/) | Discount band checks |
-| [pipeline/reporting/](pipeline/reporting/) | `openpyxl` workbook generation |
-| [pipeline/api/](pipeline/api/) | Flask API — upload, job, results, report download |
-| [pipeline/cli/](pipeline/cli/) | `extract`, `reconcile`, `discounts`, `reports`, `demo` |
-| [frontend/](frontend/) | React + Vite + MUI client (upload, country select, results, RBAC) |
-| [db/](db/) | Postgres schema |
+## Run it locally
 
-## Running it
+Needs Python 3.13 and Node.js 20 or later. On Windows, run these in Git Bash and
+use `py` wherever `python` is not on your PATH.
 
 ```bash
-py -m venv .venv
-.venv\Scripts\activate            # Windows;  source .venv/bin/activate elsewhere
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-
-cd frontend && npm install && cd ..
+(cd frontend && npm ci && cp .env.example .env)
+python run.py --demo               # API on :5000, web app on http://localhost:5173
 ```
 
-Copy `.env.example` to `.env` and fill in your Azure Document Intelligence
-endpoint and key, then:
+`--demo` needs no credentials. To process real documents, copy `.env.example`
+to `.env`, add your Azure Document Intelligence endpoint and key, and run
+`python run.py`.
+
+The stages also run from the command line, and each command takes `--help`:
 
 ```bash
-py run.py                         # Flask API on :5000, Vite on :5173, one window
+python -m pipeline.cli.extract   document.pdf --country turkey --out document.json
+python -m pipeline.cli.reconcile document.json quotation.csv --master master.xls
+python -m pipeline.cli.reports   document.pdf quotation.csv --country indonesia
 ```
 
-Or drive it from the command line:
+## Architecture
 
-```bash
-py -m pipeline.cli.extract    document.pdf --country turkey
-py -m pipeline.cli.reconcile  document.json quotation.csv
-py -m pipeline.cli.discounts  annex.json quotation.csv
-py -m pipeline.cli.reports    --corpus
+```
+PDF ─► Azure Document Intelligence ─► extraction ─► matching ─► reporting
+         (cached on disk)             envelope     verdicts    .xlsx
 ```
 
-Every command takes `--help`.
+The user chooses the country. That choice selects the template, which fixes the
+document type, the column map and the matching rules, so nothing has to guess
+what kind of document it is reading. Each stage has one entry function in
+[pipeline/stages.py](pipeline/stages.py).
 
-### API
+| Path | Contents |
+| --- | --- |
+| [pipeline/ingestion/](pipeline/ingestion/) | Azure calls and the on-disk OCR cache |
+| [pipeline/extraction/](pipeline/extraction/) | Table, column, continuation and metadata reconstruction |
+| [pipeline/documents/](pipeline/documents/) | Per-country templates and field specs |
+| [pipeline/matching/](pipeline/matching/) | Line matching, product master lookup, verdicts |
+| [pipeline/analysis/](pipeline/analysis/) | Discount checks for dealer annexes |
+| [pipeline/reporting/](pipeline/reporting/) | Excel workbook generation |
+| [pipeline/api/](pipeline/api/) | Flask API and background jobs |
+| [pipeline/cli/](pipeline/cli/) | Command-line entry points |
+| [frontend/](frontend/) | React web app |
+| [db/](db/) | Proposed MySQL schema for storing report data (not yet used by the code) |
 
-| Method | Route | |
-| --- | --- | --- |
-| `GET` | `/api/health` | liveness |
-| `GET` | `/api/countries` | templates available to the country picker |
-| `POST` | `/api/process` | upload document + quotation + master, returns a job id |
-| `GET` | `/api/jobs/<id>` | job status |
-| `GET` | `/api/jobs/<id>/results` | the structured report |
-| `GET` | `/api/jobs/<id>/report` | the generated `.xlsx` |
+API routes, all under `/api`: `GET /health`, `GET /countries`, `POST /process`,
+`GET /jobs/<id>`, `GET /jobs/<id>/results`, `GET /jobs/<id>/report`.
 
-## A note on the sample data
+## Testing
 
-This repository is code only. The documents this pipeline was built against —
-purchase orders, sales contracts, dealer annexes, price lists and the product
-master — are commercial-in-confidence and are not published here, nor are the
-cached OCR responses, the generated reports, or the test fixtures derived from
-them. Brand marks and frontend imagery are omitted for the same reason, so
-building the frontend from a clone means supplying your own artwork under
-`frontend/src/assets/`. Point the CLI at your own documents to see it run.
+There are no automated tests in this repository. The pipeline was developed
+against golden tests built from real customer documents, which are confidential
+and not published. Tests built on synthetic documents are the next step.
 
-## Stack
+## Known limitations
 
-Python 3.13 · Azure Document Intelligence · Flask · pandas · rapidfuzz ·
-openpyxl · PyMuPDF · React 19 · Vite · MUI · Redux Toolkit
+- Only the seven layouts above are supported. A new layout needs a new template.
+- The web app offers purchase orders and sales contracts. Dealer annexes run from the command line.
+- No real authentication. The web app starts signed in as a built-in demo user,
+  and its login page calls an endpoint the API does not provide.
+- Jobs are kept in memory and are lost when the API restarts.
+- The API runs on Flask's development server.
+- The sample documents, OCR cache and reports the pipeline was built against are
+  confidential and not included.
+
+## License
+
+[MIT](LICENSE)
