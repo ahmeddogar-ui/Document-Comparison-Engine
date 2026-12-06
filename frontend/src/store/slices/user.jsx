@@ -2,9 +2,9 @@ import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
   id: 40,
-  first_name: "Hamza",
-  last_name: "Nadeem",
-  email: "hamza_nadeem@pms.com",
+  first_name: "Demo",
+  last_name: "User",
+  email: "demo.user@example.com",
   role: "gAAAAABnTyfPmG5dlWP8VGEz1-qfcfNpDvugk8WSeyG3i9AlJp0HwAsthVF7Ih6ggf8i8defA6ob1dfilQa8Ic0ONY0EvWX5wsRZ4o4bSAQOalMeKNJfMadrjiG3qaMWu1IHVl5AUFn8",
   login: true,
   developer_id: 8,

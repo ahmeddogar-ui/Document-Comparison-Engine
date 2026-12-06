@@ -140,7 +140,7 @@ const SetNewPassword = ({ currentUser, logOut = () => {} }) =>
         <div className = "login-background">
             <Box className = "login-container">
                 <div>
-                    <img src = {Logo} alt = "Engro" className = "login-logo" />
+                    <img src = {Logo} alt = "Logo" className = "login-logo" />
                     {alertError && <Alert variant = "danger">{alertError}</Alert>}
 
                     <h6>Set New Password</h6>

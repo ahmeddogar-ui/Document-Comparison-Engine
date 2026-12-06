@@ -154,7 +154,7 @@ const ChangePassword = ({ currentUser }) =>
                 <div className = "login-background">
                     <Box className = "login-container">
                         <div>
-                            <img src = {Logo} alt = "Engro" className = "login-logo" />   
+                            <img src = {Logo} alt = "Logo" className = "login-logo" />   
                             <h6>Change Password</h6>  
 
                             <div className = "login-form">
