@@ -121,7 +121,6 @@ const Login = () => {
               country,
             } = data || {};
             // Validate role securely
-            console.log(data,'response data')
             if (!rolesMap.has(role)) {
               setAlertError("Invalid Credentials!");
               setTimeout(() => setAlertError(null), 6000);

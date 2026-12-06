@@ -185,7 +185,6 @@ const Form = ({
 
     }, [show, selectedRow, rowType]);
 
-    console.log(formData, selectedRow, 'formdata')
 
     useEffect(() => {
         if (title !== "Unit") return;
@@ -387,7 +386,6 @@ const Form = ({
             const hasDocuments = newFiles.length > 0 || uploadedFiles.some(file => !deletedRowFileIds.includes(file.company_document_id));
 
             if (!hasDocuments) {
-                console.log('called')
                 setAlertMessage("Please upload at least one document.")
                 setAlertType("error")
                 setShowAlert(true)

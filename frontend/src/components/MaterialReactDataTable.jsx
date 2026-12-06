@@ -309,7 +309,6 @@ const MaterialReactDataTable = forwardRef(({
       const buttonColor = shouldEnable ? 'success' : 'error';
       const buttonLabel = shouldEnable ? 'Enable' : 'Disable';
       const nextRowStatus = shouldEnable ? 0 : 1;
-console.log('rowData for actions:', isDeleted, rowData);
 
       return (
         <Box className="flex justify-center items-center !w-full h-full">

@@ -5,7 +5,7 @@ import Tooltip from '@mui/material/Tooltip';
 import Avatar from '@mui/material/Avatar';
 import Button from '@mui/material/Button';
 
-const MenuList = ({ currentUser = null, menuConfig = [], allowedRoutes = [], pathname = null, subMenuState = {}, handleMenuClick = () => { }, handleSubMenuClick = () => { } }) => {
+const MenuList = ({ menuConfig = [], allowedRoutes = [], pathname = null, subMenuState = {}, handleMenuClick = () => { }, handleSubMenuClick = () => { } }) => {
 
     const filterSubMenu = (subMenu) =>
         subMenu?.reduce((filteredSubMenu, item) => {
@@ -41,7 +41,6 @@ const MenuList = ({ currentUser = null, menuConfig = [], allowedRoutes = [], pat
             return filteredSubMenu;
         }, []) || [];
 
-    console.log(currentUser, 'currentUser')
     return (
         <Menu className="mt-3" closeOnClick>
             <div className="menu-list">
