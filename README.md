@@ -4,7 +4,7 @@ Reads scanned purchase orders, sales contracts and dealer annexes, checks every
 line against the quotation and the product master, and writes an Excel report of
 what matched and what needs a human to look at.
 
-![Reconciliation results in the web app, using the built-in demo data](docs/screenshot.png)
+![Uploading a purchase order and quotation, watching it process, and reviewing the flagged lines](docs/demo.gif)
 
 *The web app in demo mode. Every name, number and product shown is invented.*
 
@@ -18,8 +18,11 @@ what matched and what needs a human to look at.
   cells and coordinates. The extraction stage rebuilds the columns, joins rows
   split across page breaks, and records what it could not place. See
   [pipeline/extraction/](pipeline/extraction/).
-- **No language model.** Matching is rule-based with fuzzy string matching
-  (`rapidfuzz`), so the same input always gives the same report.
+- **Catches OCR misreads, then asks a human.** A part number one confusable
+  character off (`AX330140T` vs `AX30140T`) still matches if the descriptions
+  agree, and the line goes to review with the reason and its OCR confidence.
+  Matching is rule-based, with no language model, so the same input always gives
+  the same report. See [pipeline/matching/lines.py](pipeline/matching/lines.py).
 - **Runs without Azure or real documents.** `python run.py --demo` serves
   invented sample documents through the same six-step job the real pipeline uses.
 
@@ -29,6 +32,7 @@ what matched and what needs a human to look at.
 - Pick the country, then upload the document, the quotation and, optionally, the product master.
 - Watch each processing step as it runs.
 - See every line sorted into matched, uncertain and mismatched, with the document's metadata.
+- Open a flagged line to compare the document and the quotation field by field, then accept or decline it.
 - Download the Excel report.
 
 **Developers (command line)**
@@ -39,6 +43,18 @@ what matched and what needs a human to look at.
 
 **Integrators (HTTP API)**
 - Submit a job, poll its progress, and fetch the results as JSON or `.xlsx`.
+
+## Screenshots
+
+**A line routed to review.** The purchase order's part number was misread by OCR;
+the engine still found the quotation line and shows why it needs a person.
+
+![An uncertain line expanded, comparing purchase order and quotation field by field](docs/line-review.png)
+
+**Product-level summary for a sales contract.** Lines roll up by product, so a
+reviewer sees at a glance which products are fully matched.
+
+![Outcome counts and per-product match progress for a sales contract](docs/sales-contract.png)
 
 ## Tech stack
 
