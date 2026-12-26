@@ -31,7 +31,7 @@ what matched and what needs a human to look at.
 **Upload and processing.** Pick the country, attach the document and the
 quotation, and follow each step of the run.
 
-![The upload form, the six processing steps and the extracted purchase order metadata](docs/ui-upload.png)
+![The upload form and the six processing steps of a finished run](docs/ui-upload.png)
 
 **Results.** Every line lands in matched, uncertain or mismatched, and rolls up
 by product so a reviewer sees which products are fully matched.
