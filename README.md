@@ -26,6 +26,23 @@ what matched and what needs a human to look at.
 - **Runs without Azure or real documents.** `python run.py --demo` serves
   invented sample documents through the same six-step job the real pipeline uses.
 
+## Screenshots
+
+**Upload and processing.** Pick the country, attach the document and the
+quotation, and follow each step of the run.
+
+![The upload form, the six processing steps and the extracted purchase order metadata](docs/ui-upload.png)
+
+**Results.** Every line lands in matched, uncertain or mismatched, and rolls up
+by product so a reviewer sees which products are fully matched.
+
+![Outcome counts, review sections and per-product progress for a sales contract](docs/ui-results.png)
+
+**A line routed to review.** The purchase order's part number was misread by OCR;
+the engine still found the quotation line and shows why it needs a person.
+
+![An uncertain line expanded, comparing purchase order and quotation field by field](docs/line-review.png)
+
 ## Features
 
 **Reviewers (web app)**
@@ -44,25 +61,13 @@ what matched and what needs a human to look at.
 **Integrators (HTTP API)**
 - Submit a job, poll its progress, and fetch the results as JSON or `.xlsx`.
 
-## Screenshots
-
-**A line routed to review.** The purchase order's part number was misread by OCR;
-the engine still found the quotation line and shows why it needs a person.
-
-![An uncertain line expanded, comparing purchase order and quotation field by field](docs/line-review.png)
-
-**Product-level summary for a sales contract.** Lines roll up by product, so a
-reviewer sees at a glance which products are fully matched.
-
-![Outcome counts and per-product match progress for a sales contract](docs/sales-contract.png)
-
 ## Tech stack
 
 - **OCR:** Azure Document Intelligence (`prebuilt-layout`), PyMuPDF
 - **Pipeline:** Python 3.13, pandas, rapidfuzz, pycountry
 - **Reports:** openpyxl
 - **API:** Flask
-- **Frontend:** React 19, Vite, MUI, Redux Toolkit
+- **Frontend:** React 19, Vite, MUI, Tailwind CSS
 
 ## Run it locally
 
@@ -73,7 +78,7 @@ use `py` wherever `python` is not on your PATH.
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-(cd frontend && npm ci && cp .env.example .env)
+(cd frontend && npm ci)
 python run.py --demo               # API on :5000, web app on http://localhost:5173
 ```
 
@@ -127,8 +132,7 @@ and not published. Tests built on synthetic documents are the next step.
 
 - Only the seven layouts above are supported. A new layout needs a new template.
 - The web app offers purchase orders and sales contracts. Dealer annexes run from the command line.
-- No real authentication. The web app starts signed in as a built-in demo user,
-  and its login page calls an endpoint the API does not provide.
+- No authentication or user accounts. The web app is a single-user tool meant to run locally.
 - Jobs are kept in memory and are lost when the API restarts.
 - The API runs on Flask's development server.
 - The sample documents, OCR cache and reports the pipeline was built against are
