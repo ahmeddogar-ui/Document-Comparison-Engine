@@ -1,115 +1,53 @@
-import { useState, useEffect, useMemo, useContext } from 'react';
+import { useState, useEffect } from 'react';
 import { Sidebar } from 'react-pro-sidebar';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { allowedRoutesByRole } from '../constants/routes.constant';
-import MenuList from '../components/MenuList';
 import MenuIcon from '@mui/icons-material/Menu';
 import MenuOpenIcon from '@mui/icons-material/MenuOpen';
-import DashboardIcon from '@mui/icons-material/Dashboard';
-import ManageAccountsIcon from '@mui/icons-material/ManageAccounts';
-import AccountCircleIcon from '@mui/icons-material/AccountCircle';
-import FormatListBulletedIcon from '@mui/icons-material/FormatListBulleted';
-import RequestQuoteIcon from '@mui/icons-material/RequestQuote';
+import FactCheckIcon from '@mui/icons-material/FactCheck';
 import IconButton from '@mui/material/IconButton';
 import Logo from '../assets/logo.png';
-import { LogoutModalContext } from '../contexts/LogoutModalContext';
+import MenuList from '../components/MenuList';
 import MobileNavigation from './MobileNavigation';
-import LocationCityIcon from "@mui/icons-material/LocationCity";
-import HomeIcon from "@mui/icons-material/Home";
-import { PictureAsPdf, Storage } from '@mui/icons-material';
-import FactCheckIcon from '@mui/icons-material/FactCheck';
 
-import Notification from '../components/Notifications';
+const MOBILE_QUERY = "(max-width: 768px)";
 
-const SideBar = ({ currentUser, component }) => {
-  const { handleLogout } = useContext(LogoutModalContext);
-  const [matches, setMatches] = useState(window.matchMedia("(max-width: 768px)").matches);
+const SideBar = ({ component }) => {
+  const [matches, setMatches] = useState(window.matchMedia(MOBILE_QUERY).matches);
   const { pathname } = useLocation();
   const navigate = useNavigate();
 
-  /* AUTHORIZATION VARIABLES */
-  const getAllowedRoutes = (role) => allowedRoutesByRole[role] || allowedRoutesByRole.default;
-  const allowedRoutes = useMemo(() => getAllowedRoutes(currentUser?.role), [currentUser?.role]);
-
-  /* MOBILE VIEW VARIABLES */
   const [collapsed, setCollapsed] = useState(false);
-  const [selectedMenuItem, setSelectedMenuItem] = useState(pathname);
-  const [mobileMenuCollapsed, setMobileMenuCollapsed] = useState(false)
+  const [mobileMenuCollapsed, setMobileMenuCollapsed] = useState(false);
 
-  /* MENU VARIABLES */
-  const menuConfig = useMemo(() => [
+  const menuConfig = [
     {
       key: "dashboard",
       label: "AI Dashboard",
       path: "/",
       icon: <FactCheckIcon sx={{ fontSize: collapsed ? '20px' : '17px' }} />
     },
-  ], [collapsed]);
-
-  /* SUB-MENU VARIABLES */
-  const initialSubMenuState = {
-    dashboard: pathname.includes("dashboard"),
-    entities: pathname.includes("entities"),
-    bulkUpload: pathname.includes("bulkUpload"),
-    account: pathname.includes("account"),
-  };
-  const [subMenuState, setSubMenuState] = useState(initialSubMenuState);
+  ];
 
   useEffect(() => {
-    window
-      .matchMedia("(max-width: 768px)")
-      .addEventListener("change", (e) => setMatches(e.matches));
+    const query = window.matchMedia(MOBILE_QUERY);
+    const onChange = (e) => setMatches(e.matches);
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
   }, []);
 
   useEffect(() => {
     setCollapsed(true);
   }, [pathname]);
 
-  useEffect(() => {
-    const timeout = setTimeout(() => {
-      setSubMenuState((previousSubMenuState) => ({
-        dashboard: previousSubMenuState.dashboard && selectedMenuItem.includes("dashboard"),
-        entities: previousSubMenuState.entities && selectedMenuItem.includes("entities"),
-        bulkUpload: previousSubMenuState.bulkUpload && selectedMenuItem.includes("bulkUpload"),
-        account: previousSubMenuState.account && selectedMenuItem.includes("account"),
-      }));
-    }, 10000);
+  const handleMobileMenuToggle = () => {
+    setMobileMenuCollapsed(!mobileMenuCollapsed);
+  };
 
-    return () => clearTimeout(timeout);
-  }, [selectedMenuItem, subMenuState]);
-
-  const handleMenuClick = (menuItem, state = {}, isNotSubMenu = false) => {
-    setSelectedMenuItem(menuItem);
+  const handleMenuClick = (path) => {
     if (matches) {
       handleMobileMenuToggle();
     }
-    navigate(menuItem, { state });
-
-    if (isNotSubMenu) {
-      setSubMenuState({
-        dashboard: false,
-        entities: false,
-        bulkUpload:false,
-        account: false,
-      });
-    }
-  };
-
-  const handleSubMenuClick = (menu) => {
-    setSubMenuState((previousSubMenuState) => ({
-      dashboard: menu === "dashboard" ? !previousSubMenuState.dashboard : false,
-      entities: menu === "entities" ? !previousSubMenuState.entities : false,
-      bulkUpload: menu === "bulkUpload" ? !previousSubMenuState.bulkUpload : false,
-      account: menu === "account" ? !previousSubMenuState.account : false,
-    }));
-  };
-
-  const logoutTrigger = () => {
-    handleLogout();
-  };
-
-  const handleMobileMenuToggle = () => {
-    setMobileMenuCollapsed(!mobileMenuCollapsed);
+    navigate(path);
   };
 
   return (
@@ -117,53 +55,37 @@ const SideBar = ({ currentUser, component }) => {
       {matches ? (
         <MobileNavigation
           onMenuToggle={handleMobileMenuToggle}
-          currentUser={currentUser}
-          matches={matches}
           collapsed={mobileMenuCollapsed}
           menuConfig={menuConfig}
-          allowedRoutes={allowedRoutes}
           pathname={pathname}
-          subMenuState={subMenuState}
           handleMenuClick={handleMenuClick}
-          handleSubMenuClick={handleSubMenuClick}
-          handleLogout={logoutTrigger}
         />
       ) : (
-        <Sidebar collapsed={matches || collapsed}>
-          <div className={`flex w-full gap-2 justify-between items-center px-3 mt-2 ${(matches || collapsed) && "flex-col-reverse"}`}>
+        <Sidebar collapsed={collapsed}>
+          <div className={`flex w-full gap-2 justify-between items-center px-3 mt-2 ${collapsed && "flex-col-reverse"}`}>
             <div className="logo-section">
               <img
                 src={Logo}
-                alt="GE"
+                alt="Logo"
                 className="logo"
                 onClick={() => navigate("/")}
               />
             </div>
 
-            {/* <Notification currentUser={currentUser} /> */}
-
-            {!matches && (
-              <IconButton onClick={() => setCollapsed(!collapsed)}>
-                {collapsed ? (
-                  <MenuIcon className="header-icon" />
-                ) : (
-                  <MenuOpenIcon className="header-icon" />
-                )}
-              </IconButton>
-            )}
+            <IconButton onClick={() => setCollapsed(!collapsed)}>
+              {collapsed ? (
+                <MenuIcon className="header-icon" />
+              ) : (
+                <MenuOpenIcon className="header-icon" />
+              )}
+            </IconButton>
           </div>
 
           <div className="menu-list-container">
             <MenuList
-              currentUser={currentUser}
-              collapsed={matches || collapsed}
               menuConfig={menuConfig}
-              allowedRoutes={allowedRoutes}
               pathname={pathname}
-              subMenuState={subMenuState}
               handleMenuClick={handleMenuClick}
-              handleSubMenuClick={handleSubMenuClick}
-              handleLogout={logoutTrigger}
             />
           </div>
         </Sidebar>

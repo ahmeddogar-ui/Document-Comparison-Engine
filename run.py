@@ -171,7 +171,7 @@ def main():
             print(f"{RED}The web page's dependencies are not installed.{RESET}")
             print(f"{DIM}Run this once:{RESET}")
             print(f"  cd {FRONTEND}")
-            print("  npm install --legacy-peer-deps")
+            print("  npm ci")
             return 1
 
     procs = []

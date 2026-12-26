@@ -1,35 +1,12 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { useSelector } from 'react-redux';
 
-const ErrorBoundary = ({ children }) => 
+const ErrorBoundary = ({ children }) =>
 {
-  /* AUTHENTICATION VARIABLES */
-  const currentUser = useSelector((state) => state.user);
-
   /* ERROR VARIABLES */
   const [hasError, setHasError] = useState(false);
   const [lastError, setLastError] = useState({ message: "", stack: "" });
   const lastErrorTimestampRef = useRef(0);   // Reference to store the timestamp of the last error logged
   const errorLogDebounceTime = 1000;         // Time window (in ms) to ignore identical errors
-
-  const logErrorToServer = useCallback((errorData) => 
-  {
-    if (currentUser?.id)
-    {
-      fetch("/api/LogError", 
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          user_id: currentUser?.id,
-          error_message: errorData.error_message || "Unknown error",
-          error_stack: errorData.error_stack || "No stack trace"
-        })
-      })
-      .then(response => response.json())
-      .catch(error => console.error("Error logging failed:", error));    
-    }
-  }, [currentUser]);
 
   const handleError = useCallback((errorMessage, errorStack) => 
   {
@@ -45,14 +22,8 @@ const ErrorBoundary = ({ children }) =>
       setHasError(true);
       setLastError({ message: errorMessage, stack: errorStack });
       lastErrorTimestampRef.current = currentTime;
-
-      // Log error to server
-      logErrorToServer({
-        error_message: errorMessage,
-        error_stack: errorStack
-      });
     }
-  }, [lastError, logErrorToServer]);
+  }, [lastError]);
 
   useEffect(() => 
   {

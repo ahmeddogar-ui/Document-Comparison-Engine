@@ -1,15 +1,6 @@
-/* eslint-disable no-unused-vars */
 import { Fragment, useEffect, useRef, useState } from "react";
-import { useLocation } from "react-router-dom";
 import axios from "axios";
 
-import useUser from "../../hooks/useUser";
-import useSessionExpire from "../../hooks/useSessionExpire";
-import { getPermissions } from "../../lib/accessControl";
-import withAuth from "../../lib/withAuth";
-import { roles } from "../../constants/roles.constant";
-
-import BackPress from "../../components/BackPress";
 import Alert from "../../components/Alert";
 import Loader from "../../components/Loader";
 import VirtualizedAutocomplete from "../../components/Autocomplete";
@@ -161,9 +152,6 @@ const money = (v) => {
 
 // "order_number" -> "Order Number", "indonesia" -> "Indonesia". Field names and
 // country codes arrive machine-shaped; nothing on screen should look that way.
-const figure = (v) =>
-  v === null || v === undefined ? <span style={{ color: INK_FAINT }}>—</span> : money(v);
-
 const titleCase = (s) =>
   !s ? "—" : String(s).replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 
@@ -681,6 +669,7 @@ const LineDetail = ({ l, docLabel = "Document" }) => {
         }}>
           <span />
           {[[DescriptionOutlinedIcon, `${docLabel}${l.page ? ` · page ${l.page}` : ""}`],
+            // eslint-disable-next-line no-unused-vars -- Icon is rendered as a JSX tag below
             [RequestQuoteOutlinedIcon, "Quotation"]].map(([Icon, text]) => (
             <Box key={text} sx={{ display: "flex", alignItems: "center", gap: "7px", color: INK_MUTED }}>
               <Icon sx={{ fontSize: 15 }} />
@@ -803,11 +792,7 @@ const UploadBox = ({ label, hint, file, onChange, onRemove, accept, inputRef }) 
 );
 
 // ── main component ───────────────────────────────────────────────────────────
-const Dashboard = ({ logOut = () => { } }) => {
-  const { pathname } = useLocation();
-  const currentUser = useUser();
-  const { isWritable = false } = getPermissions(currentUser?.role, pathname);
-  const triggerSessionExpire = useSessionExpire();
+const Dashboard = () => {
 
   // form / upload state
   const [countries, setCountries] = useState([]);
@@ -843,7 +828,7 @@ const Dashboard = ({ logOut = () => { } }) => {
     });
   const resultsRef = useRef(null);
 
-  // top-level alert (matches Alert usage in Refferece / MatchingTool)
+  // top-level alert
   const [showAlert, setShowAlert] = useState(false);
   const [alertMessage, setAlertMessage] = useState("");
   const [alertType, setAlertType] = useState("");
@@ -872,7 +857,6 @@ const Dashboard = ({ logOut = () => { } }) => {
       } catch (error) {
         if (!cancelled) {
           showAlertMsg(error?.response?.data?.error || error.message || "Could not reach the API", "error");
-          if (error?.response?.status === 403) triggerSessionExpire();
         }
       } finally {
         if (!cancelled) setCountriesLoading(false);
@@ -881,7 +865,6 @@ const Dashboard = ({ logOut = () => { } }) => {
     return () => {
       cancelled = true;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // stop polling on unmount
@@ -947,7 +930,6 @@ const Dashboard = ({ logOut = () => { } }) => {
       setJobId(startedJobId);
       pollJob(startedJobId);
     } catch (error) {
-      if (error?.response?.status === 403) triggerSessionExpire();
       showAlertMsg(error?.response?.data?.error || error.message || "Could not start the run", "error");
     } finally {
       setSubmitting(false);
@@ -975,7 +957,6 @@ const Dashboard = ({ logOut = () => { } }) => {
         }
       } catch (error) {
         clearInterval(pollRef.current);
-        if (error?.response?.status === 403) triggerSessionExpire();
         showAlertMsg(error?.response?.data?.error || error.message || "Lost contact with the job", "error");
       }
     };
@@ -996,7 +977,6 @@ const Dashboard = ({ logOut = () => { } }) => {
         resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
       }, 0);
     } catch (error) {
-      if (error?.response?.status === 403) triggerSessionExpire();
       showAlertMsg(error?.response?.data?.error || error.message || "Could not load results", "error");
     }
   };
@@ -1019,15 +999,11 @@ const Dashboard = ({ logOut = () => { } }) => {
 
   const toggleRow = (key) => setExpandedRows((prev) => ({ ...prev, [key]: !prev[key] }));
 
-  // ── derived: bucket order + multi-group flag for results tables ─────────
+  // ── derived: bucket order for results tables ─────────────────────────────
   const bucketOrder = results?.bucket_order || BUCKET_ORDER_FALLBACK;
-  const multiGroup = (results?.groups || []).length > 1;
   // Everything on screen names the thing that was actually uploaded. "Document"
   // is what the code calls it; nobody reviewing an order calls it that.
   const docLabel = results?.document?.doc_type_label || "Document";
-  const bundleTotals = Object.fromEntries(
-    (results?.bundle_prices || []).map((b) => [b.bundle, b]));
-  const groupOf = (bundle) => (bundle ? bundleTotals[bundle] : null);
 
   // Every line, tagged with a stable key, then re-bucketed by the reviewer's
   // decision where one has been made. The tiles and the section counts read
@@ -1043,7 +1019,6 @@ const Dashboard = ({ logOut = () => { } }) => {
   (results?.bucket_order || BUCKET_ORDER_FALLBACK).forEach((b) => {
     counts[b] = (view[b] || []).length;
   });
-  const decidedCount = Object.keys(decisions).length;
   // The API canonicalises every document type's header fields to one set of
   // names so two document types can be read side by side. On screen those
   // generic names take the name of the paper in front of the reader.
@@ -1076,7 +1051,6 @@ const Dashboard = ({ logOut = () => { } }) => {
       {/* header */}
       <div className="responsive_mobile">
         <Box className="flex items-center justify-center md:justify-start sm:w-auto md:w-[50%] gap-[10px]">
-          {/* <BackPress /> */}
           <Box>
             <h2 className="page-heading m-0" style={{ letterSpacing: "-0.01em" }}>
               Document Reconciliation Engine
